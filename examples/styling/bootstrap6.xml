@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dt-example table-type="html" order="3" framework="bootstrap6">
+
+<css lib="datatables buttons"/>
+<js lib="datatables buttons jszip pdfmake vfsfonts">
+<![CDATA[
+
+new DataTable('#example', {
+	layout: {
+		topStart: {
+			buttons: ['copy', 'excel', 'pdf', 'colvis']
+		}
+	}
+});
+
+]]>
+</js>
+
+<title lib="Buttons">Bootstrap 6</title>
+
+<info><![CDATA[
+
+This example shows DataTables and the Buttons extension being used with the [Bootstrap 6](https://getbootstrap.com/docs/6.0/) framework providing the styling.
+
+]]></info>
+
+</dt-example>
+
