@@ -27,6 +27,14 @@ div.dt-buttons {
 	.btn.processing {
 		@include mixins.dtb-processing();
 	}
+
+	// BS6 uses :last-child to determine if a grouped button gets a border
+	// radius or not. Our dropdowns inject in the group, so we need an extra
+	// rule for it.
+	.btn:has(+div.dt-button-background +div.dt-button-collection:last-child) {
+		border-top-right-radius: var(--bs-btn-border-radius);
+		border-bottom-right-radius: var(--bs-btn-border-radius);
+	}
 }
 
 div.dt-button-collection {
