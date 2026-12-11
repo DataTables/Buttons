@@ -608,6 +608,10 @@ interface DefaultsButtonsDom {
 		};
 		split?: SplitStruct;
 	};
+	popover?: {
+		closeText?: string;
+		closeClass?: string;
+	},
 	split: SplitStruct;
 }
 

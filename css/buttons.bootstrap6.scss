@@ -14,7 +14,7 @@ div.dt-buttons {
 
 	span.dt-button-spacer {
 		&.empty {
-			margin: 1px;
+			margin: 3px;
 		}
 
 		&.bar {
@@ -31,9 +31,26 @@ div.dt-buttons {
 	// BS6 uses :last-child to determine if a grouped button gets a border
 	// radius or not. Our dropdowns inject in the group, so we need an extra
 	// rule for it.
-	.btn:has(+div.dt-button-background +div.dt-button-collection:last-child) {
+	.btn:has(+div.dt-button-background +div.dt-button-collection:last-child),
+	.dt-button-split:has(+div.dt-button-background +div.dt-button-collection:last-child) button:last-child {
 		border-top-right-radius: var(--bs-btn-border-radius);
 		border-bottom-right-radius: var(--bs-btn-border-radius);
+	}
+
+	div.dt-button-split {
+		button:first-child {
+			border-right: none;
+		}
+
+		button.dt-button-split-drop {
+			border-left: none;
+		}
+	}
+
+	li.dt-button a.menu-item + svg {
+		position: absolute;
+		top: 9px;
+		right: 9px;
 	}
 }
 
@@ -48,6 +65,7 @@ div.dt-button-collection {
 	border: var(--bs-border-width) solid var(--bs-border-color);
 	border-radius: var(--bs-radius-5);
 	box-shadow: var(--bs-box-shadow);
+	padding: .25rem;
 
 	div.dt-button-collection-title {
 		padding: 0.75em 0 0.25em;
@@ -63,6 +81,7 @@ div.dt-button-collection {
 		border: none;
 		border-radius: 0;
 		box-shadow: none;
+		padding: 0;
 
 		.menu-item {
 			color: var(--bs-theme-fg, var(--bs-menu-item-color));
@@ -112,6 +131,16 @@ div.dt-button-collection {
 	}
 
 	@include mixins.dtb-fixed-collection();
+
+	&.fixed {
+		border-radius: var(--bs-radius-7);
+
+		div.btn-close {
+			cursor: pointer;
+			float: right;
+			margin: 5px;
+		}
+	}
 }
 
 
@@ -122,6 +151,12 @@ div.dt-button-background {
 	width: 100%;
 	height: 100%;
 	z-index: 999;
+
+	// Matching `dialog`
+	&.fixed {
+		backdrop-filter: blur(8px);
+		background-color: rgb(0, 0, 0, 0.5);
+	}
 }
 
 @media screen and (max-width: 767px) {
@@ -138,13 +173,10 @@ div.dt-button-background {
 }
 
 div.dt-button-info {
+	color: var(--bs-fg-body);
 	background-color: var(--bs-bg-body);
-	border: 1px solid var(--bs-border-color-translucent);
-}
-
-:root[data-bs-theme="dark"] {
-	div.dt-button-collection.fixed  {
-		background-color: var(--bs-bg-body);
-		border: 1px solid var(--bs-border-color-translucent);
-	}
+	border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+	box-shadow: var(--bs-box-shadow-lg);
+	border-radius: var(--bs-radius-5);
+	z-index: var(--bs-z-menu);
 }
