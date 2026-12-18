@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<dt-example table-type="html" order="3" framework="bootstrap5">
+<dt-example table-type="html" order="2" framework="bootstrap5">
 
 <css lib="datatables buttons"/>
 <js lib="datatables buttons jszip pdfmake vfsfonts">
@@ -20,7 +20,7 @@ new DataTable('#example', {
 
 <info><![CDATA[
 
-This example shows DataTables and the Buttons extension being used with the [Bootstrap 5](http://getbootstrap.com/) framework providing the styling.
+This example shows DataTables and the Buttons extension being used with the [Bootstrap 5](http://getbootstrap.com/docs/5.3) framework providing the styling.
 
 ]]></info>
 

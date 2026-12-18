@@ -631,7 +631,11 @@ export default class Buttons {
 
 		if (options.closeButton) {
 			display
-				.prepend('<div class="dtb-popover-close">&times;</div>')
+				.prepend(
+					Dom.c('div')
+						.html(this.c.dom.popover.closeText)
+						.classAdd(this.c.dom.popover.closeClass)
+				)
 				.classAdd('dtb-collection-closeable');
 		}
 
@@ -777,9 +781,15 @@ export default class Buttons {
 		fadeIn(display, options.fade);
 
 		if (options.background) {
+			let backgroundClass = options.backgroundClassName;
+
+			if (options.collectionLayout.includes('fixed')) {
+				backgroundClass += ' fixed';
+			}
+
 			Buttons.background(
 				true,
-				options.backgroundClassName,
+				backgroundClass,
 				options.fade,
 				options.backgroundHost || hostNode.get(0)
 			);
@@ -822,7 +832,7 @@ export default class Buttons {
 					if (
 						// Background click
 						Dom.s(e.target).classHas('dt-button-background') ||
-						Dom.s(e.target).classHas('dtb-popover-close') ||
+						Dom.s(e.target).classHas(c.dom.popover.closeClass) ||
 						// If not the current display element, or in the
 						// modal then somehow they have clicked behind the
 						// background
@@ -952,6 +962,10 @@ export default class Buttons {
 				// optionally
 				// , button: IButton - buttons inside the collection container
 				// , split: ISplit - splits inside the collection container
+			},
+			popover: {
+				closeText: '&times;',
+				closeClass: 'dtb-popover-close'
 			},
 			split: {
 				action: {
