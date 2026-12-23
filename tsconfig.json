@@ -9,6 +9,7 @@
         "pretty": true,
         "declaration": true,
 		"skipLibCheck": true,
+        "rootDir": "./js",
 		"outDir": "dist",
         "types": [],
         "strict": false,
