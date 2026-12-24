@@ -17,11 +17,9 @@ See the [documentation](https://datatables.net/manual/extensions/buttons/install
 Buttons is initialised using the `buttons` option in the DataTables constructor, giving an array of the buttons that should be shown. Further options can be specified using this option as an object - see the documentation for details. For example:
 
 ```js
-$(document).ready( function () {
-    $('#example').DataTable( {
-    	buttons: [ 'csv', 'excel', 'pdf', 'print' ]
-    } );
-} );
+new DataTable('#example', {
+    buttons: [ 'csv', 'excel', 'pdf', 'print' ]
+});
 ```
 
 
