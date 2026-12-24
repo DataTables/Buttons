@@ -3,18 +3,16 @@
 The Buttons extension for DataTables provides a common set of options, API methods and styling to display buttons on a page that will interact with a [DataTable](https://datatables.net/). Modules are also provided for data export, printing and column visibility control.
 
 
-# Installation
+## Installation
 
-To use Buttons the primary way to obtain the software is to use the [DataTables downloader](//datatables.net/download). You can also include the individual files from the [DataTables CDN](//cdn.datatables.net). See the [documentation](http://datatables.net/extensions/buttons/) for full details.
+The primary way to obtain Buttons is to use the [DataTables download builder](//datatables.net/download/) and select the "Buttons" option, along with any other components (and styling) you want to use in your tables.
 
-## NPM and Bower
+The download builder provides instructions for how to use the software via the [DataTables CDN](https://cdn.datatables.net), or via a package manager such as NPM ([`datatables.net-buttons`](https://www.npmjs.com/package/datatables.net-buttons)).
 
-If you prefer to use a package manager such as NPM or Bower, distribution repositories are available with software built from this repository under the name `datatables.net-buttons`. Styling packages for Bootstrap, Foundation and other styling libraries are also available by adding a suffix to the package name.
-
-Please see the DataTables [NPM](//datatables.net/download/npm) and [Bower](//datatables.net/download/bower) installation pages for further information. The [DataTables installation manual](//datatables.net/manual/installation) also has details on how to use package managers with DataTables.
+See the [documentation](https://datatables.net/manual/extensions/buttons/installation) for full details.
 
 
-# Basic usage
+## Basic usage
 
 Buttons is initialised using the `buttons` option in the DataTables constructor, giving an array of the buttons that should be shown. Further options can be specified using this option as an object - see the documentation for details. For example:
 
@@ -27,13 +25,13 @@ $(document).ready( function () {
 ```
 
 
-# Documentation / support
+## Documentation / support
 
 * [Documentation](https://datatables.net/extensions/buttons/)
 * [DataTables support forums](http://datatables.net/forums)
 
 
-# GitHub
+## GitHub
 
 If you fancy getting involved with the development of Buttons and help make it better, please refer to its [GitHub repo](https://github.com/DataTables/Buttons)
 
